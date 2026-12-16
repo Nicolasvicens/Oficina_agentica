@@ -2,9 +2,22 @@
 
 Base de trabajo para una futura plataforma web de oficina agéntica para MYMFIBROFACIL. Integrará, progresivamente, personas, agentes digitales y una representación virtual animada de la empresa.
 
-## Estado actual
+## Sprint 01: ejecución local
 
-Esta primera etapa contiene documentación y estructura de desarrollo. **Todavía no hay una aplicación ejecutable**, cuentas, base de datos, servicios contratados ni integraciones configuradas. Las decisiones propuestas deberán validarse antes de implementarse.
+La aplicación contiene una interfaz de demostración, datos simulados y una escena técnica preliminar en Phaser. No hay agentes autónomos, chat real ni servicios externos conectados.
+
+Requisitos: Node.js 20.9 o superior y npm. En PowerShell, si la política de scripts impide ejecutar `npm`, utilizar `npm.cmd`.
+
+```bash
+npm install
+npm run dev
+```
+
+Abrir http://localhost:3000. Comprobaciones disponibles: `npm run lint`, `npm run typecheck` y `npm run build`. Consultar el [registro del sprint](docs/sprint-01.md) para conocer resultados y limitaciones.
+
+## Estado inicial
+
+La base inicial contenía documentación y estructura de desarrollo. El Sprint 01 agrega la aplicación de demostración; no hay cuentas, base de datos, servicios contratados ni integraciones configuradas.
 
 ## Organización propuesta
 
@@ -24,6 +37,6 @@ La dirección está conformada por Pablo Vicens y Nicolás Vicens. Debajo se pre
 
 ## Preparación para desarrollo
 
-No se generó `package.json` ni se instalaron dependencias: las versiones y la configuración se definirán al iniciar la aplicación. No existen comandos de instalación, ejecución o pruebas todavía. Para inicializar Git, si el entorno permite escribir `.git`, ejecutar `git init` en esta carpeta; no se requiere crear un repositorio remoto.
+El repositorio está disponible en GitHub. Los módulos de dominio, la escena y las integraciones previstas están separados en `src`. Las versiones se encuentran en `package.json` y se documentan en el registro del sprint.
 
 Nunca incorporar credenciales reales al repositorio. La configuración futura se documentará mediante ejemplos sin secretos.
