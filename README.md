@@ -1,5 +1,9 @@
 # MYM Agentic Office
 
+## Sprint 02: oficina virtual provisional
+
+La oficina incluye 17 agentes simulados, dos directores, sectores, equipos individuales y controles de cámara. Los dibujos actuales son provisionales y no representan fielmente máquinas reales. Consultar [decisiones, pruebas y pendientes](docs/sprint-02.md).
+
 Base de trabajo para una futura plataforma web de oficina agéntica para MYMFIBROFACIL. Integrará, progresivamente, personas, agentes digitales y una representación virtual animada de la empresa.
 
 ## Sprint 01: ejecución local
