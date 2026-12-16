@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import {agents} from '@/modules/organization/data';
 import {agentPositions,focusPoints,humans,machines,world,zones,type Machine} from './mapData';
 import {isWalkable} from './navigation';
+import {assetRegistry} from './assetRegistry';
 
 type OfficeProps={focus:string; zoomCommand:number; onAgent:(id:string)=>void; onMachine:(machine:Machine)=>void};
 
@@ -22,8 +23,12 @@ export default function OfficeScene({focus,zoomCommand,onAgent,onMachine}:Office
         private cursors?:Phaser.Types.Input.Keyboard.CursorKeys;
         private dragging=false;
         private last={x:0,y:0};
+        preload(){this.load.image('office-atlas',assetRegistry.officeAtlas);}
         create(){
           sceneRef.current=this;
+          const atlas=this.textures.get('office-atlas');
+          const image=atlas.getSourceImage();
+          if(image&&image.width>0&&image.height>0){const w=Math.floor(image.width/3),h=Math.floor(image.height/2);for(let i=0;i<6;i++)atlas.add(`piece-${i}`,0,(i%3)*w,Math.floor(i/3)*h,w,h);}
           this.cameras.main.setBounds(0,0,world.width,world.height).setZoom(.52).centerOn(960,560);
           const floor=this.add.graphics().setDepth(0);
           floor.fillStyle(0xc9c8bc).fillRect(0,0,world.width,world.height);
@@ -39,17 +44,23 @@ export default function OfficeScene({focus,zoomCommand,onAgent,onMachine}:Office
             room.fillStyle(z.color).fillRect(z.x,z.y,z.w,z.h);
             room.lineStyle(4,0xf5f4e8).strokeRect(z.x,z.y,z.w,z.h);
             room.lineStyle(3,0x83a89d,.72).lineBetween(z.x+8,z.y+z.h-4,z.x+z.w-8,z.y+z.h-4);
-            room.lineStyle(1,0xa6b1a4,.4);
+            const wooden=['pablo','nicolas','coord','admin','marketing'].includes(z.id);
+            room.lineStyle(1,wooden?0x795537:0xa6b1a4,wooden?.55:.4);
             for(let x=z.x+20;x<z.x+z.w;x+=40)room.lineBetween(x,z.y+10,x,z.y+z.h-10);
             for(let y=z.y+20;y<z.y+z.h;y+=40)room.lineBetween(z.x+10,y,z.x+z.w-10,y);
-            this.add.text(z.x+12,z.y+12,z.name,{fontFamily:'Arial',fontSize:'14px',fontStyle:'bold',color:'#496356'}).setDepth(3);
+            room.fillStyle(0x304b43).fillRect(z.x+2,z.y+2,z.w-4,24);
+            this.add.text(z.x+12,z.y+7,z.name,{fontFamily:'Arial',fontSize:'13px',fontStyle:'bold',color:'#f0ecda'}).setDepth(3);
           });
           // Workstations, desks, plants and meeting table are independent provisional objects.
           const furniture=this.add.graphics().setDepth(4);
-          [[90,105],[340,105],[590,100],[850,95],[950,95],[1050,95],[1265,95],[1370,95],[1480,95],[110,390],[250,390]].forEach(([x,y])=>{
+          [[90,105],[340,105],[590,100],[815,70],[940,70],[1065,70],[865,145],[1010,145],[1235,70],[1355,70],[1475,70],[1285,145],[1425,145],[85,390],[225,390]].forEach(([x,y])=>{
+            if(atlas.has('piece-0')){this.add.image(x+35,y+8,'office-atlas','piece-0').setDisplaySize(115,115).setDepth(50+y);return;}
             furniture.fillStyle(0x465c50,.22).fillRect(x+5,y+8,65,31).fillStyle(0x947453).fillRect(x,y,65,30).fillStyle(0xd4b58b).fillRect(x+4,y+3,57,19).fillStyle(0x536d65).fillRect(x+15,y-11,31,17).fillStyle(0xc8ddd5).fillRect(x+18,y-8,25,11);
           });
           furniture.fillStyle(0x9a7957).fillRoundedRect(1680,105,150,60,18).fillStyle(0xe6c995).fillRoundedRect(1690,110,130,40,14);
+          if(atlas.has('piece-3'))[[820,60],[1050,60],[1250,60],[1495,60],[45,70],[300,70]].forEach(([x,y])=>this.add.image(x,y,'office-atlas','piece-3').setDisplaySize(75,75).setDepth(20+y));
+          if(atlas.has('piece-4'))[[75,200],[495,200],[775,200],[1200,200],[1600,200],[360,540],[1850,590]].forEach(([x,y])=>this.add.image(x,y,'office-atlas','piece-4').setDisplaySize(65,65).setDepth(20+y));
+          if(atlas.has('piece-5'))this.add.image(1755,135,'office-atlas','piece-5').setDisplaySize(170,120).setDepth(155);
           [[75,550],[345,550],[1640,210],[370,900],[1140,960]].forEach(([x,y])=>{furniture.fillStyle(0x875f46).fillRect(x,y,20,16).fillStyle(0x6f9872).fillCircle(x+10,y-2,14).fillStyle(0x88b38a).fillCircle(x+5,y-9,8);});
           machines.forEach(m=>{
             const body=this.add.graphics();
@@ -80,7 +91,8 @@ export default function OfficeScene({focus,zoomCommand,onAgent,onMachine}:Office
             art.lineStyle(2,0xe3b58e).lineBetween(-10,-4,-15,5).lineBetween(10,-4,15,5);
             const target=this.add.zone(0,0,40,52).setInteractive({useHandCursor:true});
             const caption=this.add.text(0,26,label,{fontFamily:'Arial',fontSize:'10px',color:'#354c40',backgroundColor:'#f7f5eb'}).setOrigin(.5,0);
-            const character=this.add.container(x,y,[art,target,caption]).setDepth(100+y);
+            const visual=atlas.has('piece-2')?this.add.image(0,-8,'office-atlas','piece-2').setDisplaySize(68,68):art;
+            const character=this.add.container(x,y,[visual,target,caption]).setDepth(100+y);
             if(id)target.on('pointerdown',()=>{this.dragging=false;this.moving=character;callbacks.current.onAgent(id);});
           };
           agents.forEach(a=>{const position=agentPositions[a.id]; if(position)drawPerson(position.x,position.y,0x699982,a.name,a.id);});

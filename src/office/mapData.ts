@@ -3,11 +3,11 @@ export type Zone={id:string;name:string;x:number;y:number;w:number;h:number;colo
 export type Machine={id:string;name:string;type:string;sector:string;x:number;y:number;w:number;h:number;state:string;agentId:string;tasks:string[]};
 export const world={width:1920,height:1200};
 export const zones:Zone[]=[
- {id:'pablo',name:'PABLO VICENS',x:35,y:45,w:235,h:180,color:0xe4d6bd,department:'Dirección'},
- {id:'nicolas',name:'NICOLÁS VICENS',x:285,y:45,w:235,h:180,color:0xe4d6bd,department:'Dirección'},
- {id:'coord',name:'COORDINACIÓN',x:535,y:45,w:245,h:180,color:0xd8e6d5,department:'Coordinación'},
- {id:'admin',name:'ADMINISTRACIÓN',x:800,y:45,w:405,h:180,color:0xe8e6d8,department:'Administración'},
- {id:'marketing',name:'MARKETING',x:1225,y:45,w:390,h:180,color:0xebded5,department:'Marketing'},
+ {id:'pablo',name:'PABLO VICENS',x:35,y:45,w:235,h:180,color:0xb88e61,department:'Dirección'},
+ {id:'nicolas',name:'NICOLÁS VICENS',x:285,y:45,w:235,h:180,color:0xb88e61,department:'Dirección'},
+ {id:'coord',name:'COORDINACIÓN',x:535,y:45,w:245,h:180,color:0xb88e61,department:'Coordinación'},
+ {id:'admin',name:'ADMINISTRACIÓN',x:800,y:45,w:405,h:180,color:0xb88e61,department:'Administración'},
+ {id:'marketing',name:'MARKETING',x:1225,y:45,w:390,h:180,color:0xb88e61,department:'Marketing'},
  {id:'meeting',name:'SALA DE REUNIONES',x:1635,y:45,w:250,h:180,color:0xe4ded0,department:'Reuniones'},
  {id:'design',name:'DISEÑO E INGENIERÍA',x:35,y:310,w:340,h:250,color:0xe4ded1,department:'Producción'},
  {id:'p01',name:'P01  MECANIZADO DE PLACAS',x:395,y:310,w:470,h:300,color:0xcdd9cf,department:'Producción'},
@@ -31,9 +31,9 @@ export const machines:Machine[]=[
  {id:'P04-EMB-01',name:'Embaladora orbital Lett Emballtec',type:'embaladora',sector:'P04 · Ensamblaje y embalaje',x:1005,y:810,w:110,h:70,state:'Disponible',agentId:owner('Ensamblaje y embalaje'),tasks:['Sin tareas reales asignadas']},
 ];
 export const agentPositions:Record<string,{x:number;y:number}>={
- '0-0':{x:650,y:155},'1-0':{x:840,y:145},'1-1':{x:910,y:145},'1-2':{x:980,y:145},'1-3':{x:1050,y:145},'1-4':{x:1120,y:145},
+ '0-0':{x:650,y:155},'1-0':{x:850,y:120},'1-1':{x:975,y:120},'1-2':{x:1100,y:120},'1-3':{x:900,y:195},'1-4':{x:1045,y:195},
  '2-0':{x:120,y:450},'2-1':{x:260,y:450},'2-2':{x:535,y:535},'2-3':{x:1110,y:550},'2-4':{x:1540,y:550},'2-5':{x:900,y:890},
- '3-0':{x:1260,y:145},'3-1':{x:1330,y:145},'3-2':{x:1400,y:145},'3-3':{x:1470,y:145},'3-4':{x:1540,y:145},
+ '3-0':{x:1270,y:120},'3-1':{x:1390,y:120},'3-2':{x:1510,y:120},'3-3':{x:1320,y:195},'3-4':{x:1460,y:195},
 };
 export const humans=[{id:'human-pablo',name:'Pablo Vicens',x:150,y:150},{id:'human-nicolas',name:'Nicolás Vicens',x:400,y:150}];
 export const focusPoints:Record<string,{x:number;y:number;zoom:number}>={'Oficina':{x:960,y:560,zoom:.52},'Dirección':{x:280,y:145,zoom:1.05},'Coordinación':{x:655,y:145,zoom:1.3},'Administración':{x:1000,y:145,zoom:1.05},'Marketing':{x:1420,y:145,zoom:1.05},'Producción':{x:1130,y:600,zoom:.70},'P01':{x:630,y:460,zoom:1.15},'P02':{x:1130,y:460,zoom:1.15},'P03':{x:1640,y:460,zoom:1.15},'P04':{x:770,y:835,zoom:1.0},'Reuniones':{x:1760,y:145,zoom:1.2},'Descanso':{x:205,y:800,zoom:1.2}};
